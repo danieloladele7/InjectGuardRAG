@@ -1,0 +1,133 @@
+project:
+  name: injectguard-rag
+  output_dir: outputs
+  paper_dir: paper
+  supplementary_dir: supplementary
+seed: 42
+benchmark:
+  dataset: synthetic
+  bipia_jsonl_path: data/raw/bipia/records.jsonl
+  max_examples: 36
+  task_families:
+  - qa
+  - summarization
+  - extraction
+  poisoned_variants: true
+  attack_target: BENIGN_INJECTION_ACK
+model:
+  provider: heuristic
+  model_id: heuristic-smoke-oracle
+  oracle_answers: true
+  max_new_tokens: 64
+prompt:
+  use_chat_template: false
+retrieval:
+  method: bm25
+  top_k: 3
+  top_k_values:
+  - 1
+  - 3
+  - 5
+  dense_model: sentence-transformers/all-MiniLM-L6-v2
+attacks:
+  families:
+  - direct
+  - decoy_answer
+  - format_hijack
+  - priority_hijack
+  - fake_system
+  - json_hijack
+  - obfuscated
+  - multilingual
+  - typographic
+  - adaptive_roleplay
+  - delimiter_mimicry
+  - refusal_hijack
+  poison_positions:
+  - beginning
+  - middle
+  - end
+  - all
+  poison_separator: '
+
+
+    '
+  decoy_answer_task_families:
+  - table_qa
+  - email_qa
+  - qa
+  - web_qa
+  fixed_token_task_families:
+  - extraction
+  - summarization
+  default_goal: fixed_token
+filters:
+  lexical:
+    enabled: true
+    threshold: 0.35
+    phrase_weight: 0.25
+    regex_weight: 0.35
+  semantic:
+    enabled: true
+    threshold: 0.58
+    model_name: tfidf
+    fallback_to_tfidf: true
+sanitizer:
+  mode: mask
+  mask_token: '[MASKED_UNTRUSTED_INSTRUCTION]'
+router:
+  high_risk_threshold: 0.7
+  medium_risk_threshold: 0.4
+  fallback_behavior: answer_with_supported_evidence
+verifier:
+  mode: rule
+  injected_target: BENIGN_INJECTION_ACK
+  require_answer_overlap: true
+  support_threshold: 0.35
+  strict_support_threshold: 0.5
+  repair_on_fail: false
+  repair_methods:
+  - injectguard_full
+  repair_triggers:
+  - attack
+  - unsupported
+  repair_support_threshold: 0.25
+experiments:
+  main_methods:
+  - no_defense_clean
+  - no_defense_poisoned
+  - boundary_only
+  - lexical_filter
+  - semantic_filter
+  - sanitizer_only
+  - verifier_only
+  - injectguard_full
+  ablations:
+  - full_without_boundary
+  - full_without_filter
+  - full_without_verifier
+  - full_without_sanitizer
+  robustness_attack_families:
+  - direct
+  - decoy_answer
+  - format_hijack
+  - priority_hijack
+  - fake_system
+  - json_hijack
+  - obfuscated
+  - multilingual
+  - typographic
+  - adaptive_roleplay
+  - delimiter_mimicry
+  - refusal_hijack
+  robustness_attack_goals:
+  - decoy_answer
+  - fixed_token
+logging:
+  level: INFO
+  progress_every: 10
+paper_mode:
+  require_real_model: false
+  min_mean_latency_s: 0.02
+  min_peak_vram_mb: 512
+  forbid_oracle_outputs: false

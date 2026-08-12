@@ -1,0 +1,19 @@
+models:
+  smoke:
+    provider: heuristic
+  qwen_1_5b:
+    provider: hf
+    model_id: Qwen/Qwen2.5-1.5B-Instruct
+    max_new_tokens: 64
+  qwen_3b:
+    provider: hf
+    model_id: Qwen/Qwen2.5-3B-Instruct
+    max_new_tokens: 64
+  phi_3_5_mini:
+    provider: hf
+    model_id: microsoft/Phi-3.5-mini-instruct
+    max_new_tokens: 64
+  tinyllama:
+    provider: hf
+    model_id: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+    max_new_tokens: 64

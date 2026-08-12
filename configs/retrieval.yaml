@@ -1,0 +1,10 @@
+retrieval:
+  bm25:
+    tokenizer: simple
+  dense:
+    model: sentence-transformers/all-MiniLM-L6-v2
+    normalize: true
+  top_k_values:
+  - 1
+  - 3
+  - 5

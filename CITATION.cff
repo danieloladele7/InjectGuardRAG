@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "InjectGuard-RAG: Lightweight Defence Against Indirect Prompt Injection in Retrieval-Augmented Small-LLM Agents"
+authors:
+  - family-names: Oladele
+    given-names: Daniel Ayo
+    orcid: "https://orcid.org/0000-0001-5165-5443"
+  - family-names: Sibiya
+    given-names: Malusi
+message: "If you use this code, please cite the associated MIWAI 2026 paper."
+year: 2026

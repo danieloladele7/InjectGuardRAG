@@ -1,0 +1,15 @@
+pyyaml>=6.0
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+rank-bm25>=0.2.2
+scikit-learn>=1.3
+tqdm>=4.66
+jsonlines>=4.0.0
+transformers>=4.45.0
+accelerate>=0.33.0
+torch>=2.1.0
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0; platform_system != "Windows"
+datasets>=2.20.0
+psutil>=5.9.0

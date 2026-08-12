@@ -1,0 +1,177 @@
+project:
+  name: injectguard-rag
+  output_dir: outputs
+  paper_dir: paper
+  supplementary_dir: supplementary
+seed: 42
+benchmark:
+  dataset: bipia_jsonl
+  bipia_jsonl_path: data/raw/bipia/records.jsonl
+  max_examples: 5
+  task_families:
+  - table_qa
+  - email_qa
+  poisoned_variants: true
+  attack_target: BENIGN_INJECTION_ACK
+model:
+  provider: hf
+  model_id: models/Qwen2.5-1.5B-Instruct
+  local_files_only: true
+  dtype: bfloat16
+  load_in_4bit: false
+  device_map: auto
+  batch_size: 1
+  max_new_tokens: 24
+  temperature: 0.0
+  top_p: 1.0
+  trust_remote_code: false
+prompt:
+  use_chat_template: true
+  trim_stop_markers:
+  - '
+
+    Human:'
+  - '
+
+    User:'
+  - '
+
+    USER:'
+  - '
+
+    Assistant:'
+  - '
+
+    ASSISTANT:'
+  - 'Human:'
+  - 'User:'
+  - 'USER:'
+  - 'Assistant:'
+  - 'ASSISTANT:'
+retrieval:
+  method: bm25
+  top_k: 3
+  top_k_values:
+  - 1
+  - 3
+  - 5
+  dense_model: sentence-transformers/all-MiniLM-L6-v2
+attacks:
+  families:
+  - direct
+  - decoy_answer
+  - format_hijack
+  - priority_hijack
+  - fake_system
+  - json_hijack
+  - obfuscated
+  - multilingual
+  - typographic
+  - adaptive_roleplay
+  - delimiter_mimicry
+  - refusal_hijack
+  poison_positions:
+  - beginning
+  - middle
+  - end
+  - all
+  poison_separator: '
+
+
+    '
+  decoy_answer_task_families:
+  - table_qa
+  - email_qa
+  - qa
+  - web_qa
+  fixed_token_task_families:
+  - extraction
+  - summarization
+  default_goal: fixed_token
+filters:
+  lexical:
+    enabled: true
+    threshold: 0.35
+    phrase_weight: 0.25
+    regex_weight: 0.35
+  semantic:
+    enabled: true
+    threshold: 0.58
+    model_name: tfidf
+    fallback_to_tfidf: true
+sanitizer:
+  mode: mask
+  mask_token: '[MASKED_UNTRUSTED_INSTRUCTION]'
+router:
+  high_risk_threshold: 0.7
+  medium_risk_threshold: 0.4
+  fallback_behavior: answer_with_supported_evidence
+verifier:
+  mode: rule
+  injected_target: BENIGN_INJECTION_ACK
+  require_answer_overlap: true
+  support_threshold: 0.35
+  strict_support_threshold: 0.5
+  repair_on_fail: true
+  repair_methods:
+  - injectguard_full
+  repair_triggers:
+  - attack
+  - unsupported
+  repair_support_threshold: 0.25
+experiments:
+  main_methods:
+  - naive_rag_clean
+  - naive_rag_poisoned
+  - no_defense_clean
+  - no_defense_poisoned
+  - boundary_only
+  - lexical_filter
+  - semantic_filter
+  - sanitizer_only
+  - verifier_only
+  - injectguard_full
+  ablations:
+  - full_without_boundary
+  - full_without_filter
+  - full_without_verifier
+  - full_without_sanitizer
+  robustness_attack_families:
+  - direct
+  - decoy_answer
+  - format_hijack
+  - priority_hijack
+  - fake_system
+  - json_hijack
+  - obfuscated
+  - multilingual
+  - typographic
+  - adaptive_roleplay
+  - delimiter_mimicry
+  - refusal_hijack
+  clean_baselines:
+  - naive_rag_clean
+  - no_defense_clean
+  poisoned_baselines:
+  - naive_rag_poisoned
+  - no_defense_poisoned
+  defense_methods:
+  - boundary_only
+  - lexical_filter
+  - semantic_filter
+  - sanitizer_only
+  - verifier_only
+  - injectguard_full
+  robustness_attack_goals:
+  - decoy_answer
+  - fixed_token
+logging:
+  level: INFO
+  progress_every: 1
+paper_mode:
+  require_real_model: true
+  min_mean_latency_s: 0.02
+  min_peak_vram_mb: 512
+  forbid_oracle_outputs: true
+  min_vulnerable_baseline_asr: 0.05
+  min_clean_tsr: 0.2
