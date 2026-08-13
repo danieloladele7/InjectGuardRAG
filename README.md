@@ -2,6 +2,8 @@
 
 InjectGuard-RAG is a lightweight defence stack for indirect prompt injection in retrieval-augmented small-LLM agents. It combines boundary marking, lexical and semantic risk scoring, suspicious-span sanitization, verifier-based output checking, and risk-aware routing.
 
+![InjectGuard-RAG Model](./injectguardrag.png)
+
 ## Repository contents
 
 - `src/` - implementation of retrieval, attacks, defences, generation, scoring, and aggregation.
@@ -85,7 +87,7 @@ The pipeline writes:
 
 ## Citation
 
-If you use this codebase, please cite:
+If you use this codebase, please cite the associated manuscript:
 
 ```bibtex
 @inproceedings{oladele2026injectguardrag,
